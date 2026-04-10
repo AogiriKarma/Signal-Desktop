@@ -15,10 +15,15 @@ const GIPHY_CDN_ORIGINS = new Set([
   'https://media4.giphy.com',
 ]);
 
+// nord: Tenor est notre source de GIF -> son CDN est toujours autorise
+const TENOR_CDN_ORIGINS = new Set(['https://media.tenor.com']);
+
 export function isGiphyCdnUrl(input: string): boolean {
   try {
     const url = new URL(input);
-    return GIPHY_CDN_ORIGINS.has(url.origin);
+    return (
+      GIPHY_CDN_ORIGINS.has(url.origin) || TENOR_CDN_ORIGINS.has(url.origin)
+    );
   } catch {
     return false;
   }
